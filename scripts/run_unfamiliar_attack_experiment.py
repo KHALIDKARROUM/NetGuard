@@ -20,9 +20,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
+from netguard_workflow.anomaly_detectors import normal_validation_threshold
 from netguard_workflow.features import RawTrafficFeatures, RAW_INPUTS
 from netguard_workflow.inference import runtime_versions
-from netguard_workflow.isolation_forest import normal_validation_threshold
 from netguard_workflow.workflow import WorkflowConfig, _read_raw, file_sha256, input_signatures, split_development
 
 

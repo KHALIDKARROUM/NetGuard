@@ -15,6 +15,7 @@ __pycache__/
 data/*.csv
 data/featured/
 data/preprocessed/
+data/cicids2017/
 
 # Modèles sauvegardés (régénérables via retrain_if.py)
 models_saved/*.pkl
@@ -47,6 +48,7 @@ netguard_outputs/
 artifacts/prediction_verification/
 artifacts/novelty_experiments/
 artifacts/isolation_forest/
+artifacts/one_class_svm/
 artifacts/generalization/
 artifacts/ui_review/
 artifacts/docker_e2e/
