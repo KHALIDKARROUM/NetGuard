@@ -20,6 +20,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
+from netguard_workflow.anomaly_detectors import normal_validation_threshold
 from netguard_workflow.features import RawTrafficFeatures, RAW_INPUTS
 from netguard_workflow.inference import runtime_versions
 from netguard_workflow.workflow import WorkflowConfig, _read_raw, file_sha256, input_signatures, split_development
@@ -42,20 +43,6 @@ def novelty_partitions(development, family, config):
     assert not np.intersect1d(input_signatures(normal_fit), forbidden).size
     assert not np.intersect1d(input_signatures(known_validation), forbidden).size
     return normal_fit, known_validation, held
-
-
-def normal_validation_threshold(scores, budget):
-    scores = np.asarray(scores, dtype=np.float64)
-    if scores.ndim != 1 or not len(scores) or not np.isfinite(scores).all():
-        raise ValueError("Supply finite normal-only validation anomaly scores.")
-    if not np.isfinite(budget) or not 0 <= budget < 1:
-        raise ValueError("The false-positive budget must be in [0, 1).")
-    allowed = int(np.flatnonzero(np.arange(len(scores)+1)/len(scores) <= budget)[-1])
-    boundary = np.sort(scores)[::-1][allowed]
-    threshold = float(np.nextafter(boundary, np.inf))
-    if (scores >= threshold).mean() > budget:
-        raise AssertionError("Normal validation threshold exceeds its false-positive budget")
-    return threshold
 
 
 def experiment(development, family, config, normal_fit_cap):
