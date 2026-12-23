@@ -46,6 +46,7 @@ artifacts/notebook_report/
 netguard_outputs/
 artifacts/prediction_verification/
 artifacts/novelty_experiments/
+artifacts/isolation_forest/
 artifacts/generalization/
 artifacts/ui_review/
 artifacts/docker_e2e/
